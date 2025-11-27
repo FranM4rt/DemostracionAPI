@@ -25,12 +25,6 @@ namespace DemostraciónAPI.Services
 
         public async Task<Categoria> Add(CategoriaDto dto)
         {
-            if (string.IsNullOrWhiteSpace(dto.Nombre))
-                return null;
-
-            if (dto.Nombre.Length > 100)
-                return null;
-
             var categoria = new Categoria
             {
                 Nombre = dto.Nombre
@@ -45,12 +39,6 @@ namespace DemostraciónAPI.Services
         {
             var existingCategoria = await _repository.GetById(id);
             if (existingCategoria == null)
-                return null;
-
-            if (string.IsNullOrWhiteSpace(dto.Nombre))
-                return null;
-
-            if (dto.Nombre.Length > 100)
                 return null;
             
             existingCategoria.Nombre = dto.Nombre;

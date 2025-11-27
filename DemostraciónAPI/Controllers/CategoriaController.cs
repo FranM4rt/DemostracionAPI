@@ -35,6 +35,9 @@ namespace DemostraciónAPI.Controllers
         [HttpPost]
         public async Task<ActionResult<Categoria>> Add([FromBody] CategoriaDto categoriaDto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             var nuevaCategoria = await _service.Add(categoriaDto);
             if (nuevaCategoria == null)
                 return BadRequest();
@@ -44,6 +47,9 @@ namespace DemostraciónAPI.Controllers
         [HttpPut("{id}")]
         public async Task<ActionResult<Categoria>> Update(int id, [FromBody] CategoriaDto categoriaDto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             var categoriaActualizada = await _service.Update(id, categoriaDto);
             if (categoriaActualizada == null)
                 return NotFound();

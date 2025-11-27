@@ -27,12 +27,6 @@ namespace DemostraciónAPI.Services
 
         public async Task<Producto> Add(ProductoDto dto)
         {
-            if (string.IsNullOrWhiteSpace(dto.Nombre))
-                return null;
-
-            if (dto.Precio <= 0)
-                return null;
-
             var categoria = await _categoriaRepository.GetById(dto.CategoriaId);
             if (categoria == null)
                 return null;
@@ -53,12 +47,6 @@ namespace DemostraciónAPI.Services
         {
             var existingProducto = await _repository.GetById(id);
             if (existingProducto == null)
-                return null;
-
-            if (string.IsNullOrWhiteSpace(dto.Nombre))
-                return null;
-
-            if (dto.Precio <= 0)
                 return null;
 
             var categoria = await _categoriaRepository.GetById(dto.CategoriaId);

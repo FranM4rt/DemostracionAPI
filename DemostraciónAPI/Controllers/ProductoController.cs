@@ -35,18 +35,24 @@ namespace DemostraciónAPI.Controllers
         [HttpPost]
         public async Task<ActionResult<Producto>> Add([FromBody] ProductoDto productoDto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             var nuevoProducto = await _service.Add(productoDto);
             if (nuevoProducto == null)
-                return BadRequest();
+                return BadRequest("La categoría especificada no existe.");
             return CreatedAtAction(nameof(GetById), new { id = nuevoProducto.Id }, nuevoProducto);
         }
 
         [HttpPut("{id}")]
         public async Task<ActionResult<Producto>> Update(int id, [FromBody] ProductoDto productoDto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             var productoActualizado = await _service.Update(id, productoDto);
             if (productoActualizado == null)
-                return NotFound();
+                return NotFound("Producto no encontrado o la categoría especificada no existe.");
             return Ok(productoActualizado);
         }
 
